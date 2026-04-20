@@ -50,6 +50,7 @@
   </div>
   <div class="topbar-actions">
     <button class="action-btn" id="export-btn" title="Alt+E">&#8595; Export</button>
+    <button class="gear-btn" id="settings-btn" title="Settings (Alt+S)">&#9881;</button>
   </div>
   <div class="topbar-ai">
     <div class="ai-badge" id="ai-badge">
@@ -67,6 +68,7 @@
 <div class="shortcut-bar-row">
   <div id="shortcut-bar"></div>
   <div class="sbr-right">
+    <span class="freshness-badge" id="freshness-badge"><span class="freshness-dot"></span><span id="freshness-text">live</span></span>
     <span id="sb-fps-bar">-- upd/s</span>
     <span id="sb-time-bar">--:--:--</span>
   </div>
@@ -206,6 +208,7 @@
       <div class="panel-head">
         <span class="panel-title">AI Terminal</span>
         <span class="ai-model-chip">LLaMA-3.3-70B &middot; Groq</span>
+        <button class="scroll-lock-btn" id="scroll-lock-btn" title="Lock scroll">&#128274; Scroll</button>
         <button class="icon-btn danger-btn" id="clear-history-btn">Clear</button>
       </div>
       <div class="quick-cmds">
@@ -218,6 +221,11 @@
         <button class="qcmd" data-cmd="diagnose">diagnose</button>
         <button class="qcmd" data-cmd="simulate cpu spike">sim CPU</button>
         <button class="qcmd" data-cmd="help">help</button>
+      </div>
+      <div class="chat-search-bar" id="chat-search-bar" style="display:none">
+        <span>&#128269;</span>
+        <input class="chat-search-input" id="chat-search-input" placeholder="Search messages..." autocomplete="off"/>
+        <button class="chat-search-clear" id="chat-search-clear">&#215;</button>
       </div>
       <div class="pinned-insight" id="pinned-insight">
         <div class="pin-label">&#128204; PINNED AI INSIGHT</div>
@@ -303,6 +311,81 @@
   <span id="sb-procs">-- processes</span>
   <span class="sb-last" id="sb-fps">-- upd/s</span>
 </footer>
+
+
+<!-- SETTINGS MODAL -->
+<div id="settings-modal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <span class="modal-title">&#9881; SETTINGS</span>
+      <button class="modal-close" id="settings-close">&#215;</button>
+    </div>
+    <div>
+      <div class="modal-section-title">Alert Thresholds</div>
+      <div class="modal-grid">
+        <div class="modal-field">
+          <label>CPU Warning (%)</label>
+          <div class="modal-slider-row">
+            <input type="range" class="modal-slider" id="s-cpu-warn" min="40" max="95" value="75"/>
+            <span class="modal-val" id="sv-cpu-warn">75%</span>
+          </div>
+        </div>
+        <div class="modal-field">
+          <label>CPU Critical (%)</label>
+          <div class="modal-slider-row">
+            <input type="range" class="modal-slider" id="s-cpu-crit" min="50" max="99" value="90"/>
+            <span class="modal-val" id="sv-cpu-crit">90%</span>
+          </div>
+        </div>
+        <div class="modal-field">
+          <label>RAM Warning (%)</label>
+          <div class="modal-slider-row">
+            <input type="range" class="modal-slider" id="s-ram-warn" min="40" max="95" value="80"/>
+            <span class="modal-val" id="sv-ram-warn">80%</span>
+          </div>
+        </div>
+        <div class="modal-field">
+          <label>RAM Critical (%)</label>
+          <div class="modal-slider-row">
+            <input type="range" class="modal-slider" id="s-ram-crit" min="50" max="99" value="90"/>
+            <span class="modal-val" id="sv-ram-crit">90%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="modal-section-title">Behaviour</div>
+      <label class="modal-toggle-row">
+        <span class="modal-toggle-label">Auto AI commentary when load is high</span>
+        <label class="toggle-switch">
+          <input type="checkbox" id="s-auto-ai" checked/>
+          <span class="toggle-track"></span>
+          <span class="toggle-thumb"></span>
+        </label>
+      </label>
+      <label class="modal-toggle-row">
+        <span class="modal-toggle-label">Typewriter animation for AI responses</span>
+        <label class="toggle-switch">
+          <input type="checkbox" id="s-typewriter" checked/>
+          <span class="toggle-track"></span>
+          <span class="toggle-thumb"></span>
+        </label>
+      </label>
+      <label class="modal-toggle-row">
+        <span class="modal-toggle-label">Sound on critical alerts</span>
+        <label class="toggle-switch">
+          <input type="checkbox" id="s-sound"/>
+          <span class="toggle-track"></span>
+          <span class="toggle-thumb"></span>
+        </label>
+      </label>
+    </div>
+    <div class="modal-footer">
+      <button class="modal-btn modal-btn-cancel" id="settings-cancel">Cancel</button>
+      <button class="modal-btn modal-btn-save" id="settings-save">Save</button>
+    </div>
+  </div>
+</div>
 
 <script src="/static/app.js"></script>
 </body>

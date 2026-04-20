@@ -316,6 +316,45 @@ async def health_check():
     return {"status": "online", "health_score": _sys["pt"].get_system_health_score()}
 
 
+@app.delete("/api/kill/{pid}")
+async def kill_process(pid: int):
+    import psutil
+    try:
+        p = psutil.Process(pid)
+        name = p.name()
+        p.kill()
+        _sys["rm"].add_event(f"Process killed: {name} (PID {pid})", "system")
+        return {"ok": True, "message": f"Killed {name} (PID {pid})"}
+    except psutil.NoSuchProcess:
+        return {"ok": False, "error": "Process not found"}
+    except psutil.AccessDenied:
+        return {"ok": False, "error": "Access denied — try running as Administrator"}
+    except Exception as e:
+        return {"ok": False, "error": str(e)}
+
+
+@app.get("/api/process/{pid}")
+async def process_detail(pid: int):
+    import psutil
+    try:
+        p = psutil.Process(pid)
+        with p.oneshot():
+            return {
+                "pid": pid, "name": p.name(), "exe": p.exe(),
+                "cmdline": " ".join(p.cmdline() or []),
+                "status": p.status(), "cpu": p.cpu_percent(),
+                "mem_mb": round(p.memory_info().rss / 1024 / 1024, 1),
+                "threads": p.num_threads(),
+                "created": time.strftime("%H:%M:%S", time.localtime(p.create_time())),
+            }
+    except psutil.NoSuchProcess:
+        return {"error": "Process not found"}
+    except psutil.AccessDenied:
+        return {"error": "Access denied"}
+    except Exception as e:
+        return {"error": str(e)}
+
+
 # ── Entry point ───────────────────────────────────────────────────────────────
 
 if __name__ == "__main__":
